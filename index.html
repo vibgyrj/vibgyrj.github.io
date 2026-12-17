@@ -1,1 +1,128 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hello World</title></head><body><h1>Hello World</h1></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | LaTeX Typesetter & Publishing Developer</title>
+<style>
+:root{--bg:#0b0f19;--card:rgba(20,27,45,0.75);--accent:#38bdf8;--accent2:#818cf8;--text:#f1f5f9;--muted:#94a3b8;--border:rgba(255,255,255,0.1);}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;}
+body{background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
+canvas#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+.container{max-width:1000px;margin:0 auto;padding:2rem 1.5rem;}
+header{text-align:center;padding:4rem 1rem 3rem;}
+.badge{display:inline-block;padding:0.35rem 1rem;border-radius:999px;background:rgba(56,189,248,0.15);color:var(--accent);font-size:0.85rem;font-weight:600;border:1px solid rgba(56,189,248,0.3);margin-bottom:1rem;}
+h1{font-size:clamp(2.2rem,5vw,3.5rem);background:linear-gradient(135deg,#fff,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.75rem;}
+.subtitle{color:var(--muted);font-size:1.15rem;max-width:650px;margin:0 auto 2rem;}
+.btn-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn{padding:0.75rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:600;transition:0.25s;cursor:pointer;border:none;font-size:0.95rem;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0f19;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(56,189,248,0.4);}
+.btn-outline{background:var(--card);color:var(--text);border:1px solid var(--border);backdrop-filter:blur(10px);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.tabs{display:flex;justify-content:center;gap:0.5rem;margin:2rem 0;}
+.tab{padding:0.6rem 1.2rem;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:6px;cursor:pointer;transition:0.2s;}
+.tab.active,.tab:hover{background:rgba(56,189,248,0.15);color:var(--accent);border-color:var(--accent);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:1.5rem;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;backdrop-filter:blur(12px);transition:transform 0.3s,border-color 0.3s;position:relative;overflow:hidden;}
+.card:hover{transform:translateY(-5px);border-color:rgba(56,189,248,0.5);}
+.card h3{color:#fff;margin-bottom:0.5rem;font-size:1.2rem;}
+.card p{color:var(--muted);font-size:0.95rem;margin-bottom:1rem;}
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.tag{font-size:0.75rem;padding:0.2rem 0.6rem;border-radius:4px;background:rgba(255,255,255,0.06);color:var(--accent);}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin:3rem 0;text-align:center;}
+.stat-box{background:var(--card);border:1px solid var(--border);padding:1.25rem;border-radius:12px;}
+.stat-num{font-size:2rem;font-weight:700;color:var(--accent);}
+.stat-label{font-size:0.85rem;color:var(--muted);}
+.latex-box{font-family:'Cambria Math','Times New Roman',serif;background:#1e293b;padding:1.2rem;border-radius:8px;border-left:4px solid var(--accent);margin-top:1rem;display:none;}
+.latex-box.show{display:block;animation:fadeIn 0.4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+footer{text-align:center;padding:3rem 1rem;color:var(--muted);font-size:0.9rem;border-top:1px solid var(--border);margin-top:3rem;}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="container">
+  <header>
+    <span class="badge">Typesetting &amp; Publishing Automation</span>
+    <h1>LaTeX Engineer &amp; Editorial Developer</h1>
+    <p class="subtitle">High-volume XeLaTeX/LuaLaTeX production, automated XML-to-PDF pipelines, and custom browser-based publishing tools.</p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">Explore Projects</a>
+      <button class="btn btn-outline" onclick="toggleTeX()">Toggle TeX Formula Demo</button>
+      <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub Profile</a>
+    </div>
+    <div id="texDemo" class="latex-box">
+      <strong>Typesetting Precision Example:</strong> &nbsp;
+      <span>(1) &nbsp;&nbsp; &int;<sub>0</sub><sup>&infin;</sup> e<sup>&minus;x<sup>2</sup></sup> dx = &radic;&pi; / 2 &nbsp;&mdash;&nbsp; <em>Left-numbered display equation formatting</em></span>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat-box"><div class="stat-num" data-target="1000">0</div><div class="stat-label">Daily XeLaTeX Compilations</div></div>
+    <div class="stat-box"><div class="stat-num" data-target="100">0</div><div class="stat-label">% Automated QA Accuracy</div></div>
+    <div class="stat-box"><div class="stat-num" data-target="15">0</div><div class="stat-label">Custom Macro &amp; Web Tools</div></div>
+  </section>
+
+  <section id="projects">
+    <div class="tabs">
+      <button class="tab active" onclick="filterCards('all',this)">All Work</button>
+      <button class="tab" onclick="filterCards('latex',this)">LaTeX &amp; TeX</button>
+      <button class="tab" onclick="filterCards('web',this)">Web &amp; Automation</button>
+    </div>
+
+    <div class="grid" id="projectGrid">
+      <div class="card" data-cat="latex">
+        <h3>High-Speed XeLaTeX &amp; LuaLaTeX Workflows</h3>
+        <p>Custom class files, e-TeX macro optimization, and automated multi-pass PDF builds for complex STM books and journals.</p>
+        <div class="tags"><span class="tag">XeLaTeX</span><span class="tag">LuaLaTeX</span><span class="tag">e-TeX</span><span class="tag">TeX Live</span></div>
+      </div>
+      <div class="card" data-cat="web">
+        <h3>Browser-Based TeX &amp; Brace Validators</h3>
+        <p>Lightweight JavaScript editorial utilities for instant brace matching, syntax verification, and client-side WebAssembly typesetting.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">WebAssembly</span><span class="tag">HTML5</span></div>
+      </div>
+      <div class="card" data-cat="web">
+        <h3>Proofing &amp; Editorial Issue Tracker</h3>
+        <p>Zero-dependency web portal tracking First Proof, Revises, and Finals stages with instant screenshot pasting and ticket generation.</p>
+        <div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Vanilla JS</span><span class="tag">Workflow</span></div>
+      </div>
+      <div class="card" data-cat="latex">
+        <h3>PDF Coordinate &amp; Font Inspector</h3>
+        <p>Desktop PDF verification tools built with Python and PyMuPDF for rapid font auditing and layout inspection.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">PyMuPDF</span><span class="tag">PDF QA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Built with pure HTML, CSS &amp; JavaScript &bull; Hosted on GitHub Pages
+  </footer>
+</div>
+
+<script>
+const canvas=document.getElementById('bg'),ctx=canvas.getContext('2d');
+let w,h,symbols=['∑','∫','∂','π','λ','Ω','∞','√','TeX','{}'];
+function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;}
+window.addEventListener('resize',resize);resize();
+const pts=Array.from({length:35},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,s:symbols[Math.floor(Math.random()*symbols.length)],size:14+Math.random()*14}));
+function draw(){
+  ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(56,189,248,0.12)';
+  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.font=p.size+'px serif';ctx.fillText(p.s,p.x,p.y);});
+  requestAnimationFrame(draw);
+}
+draw();
+
+function toggleTeX(){document.getElementById('texDemo').classList.toggle('show');}
+
+function filterCards(cat,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';});
+}
+
+document.querySelectorAll('.stat-num').forEach(el=>{
+  const target=+el.dataset.target;let curr=0;const step=Math.ceil(target/40);
+  const timer=setInterval(()=>{curr+=step;if(curr>=target){el.textContent=target+'+';clearInterval(timer);}else{el.textContent=curr;}},30);
+});
+</script>
+</body>
+</html>
